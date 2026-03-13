@@ -1,0 +1,20 @@
+<j:jelly xmlns:j="jelly:core"
+        xmlns:f="/lib/form">
+
+<f:section title="AI Log Analyzer">
+
+    <f:entry title="Enable AI Analysis" field="enabled">
+        <f:checkbox/>
+    </f:entry>
+
+    <f:entry title="Ollama URL" field="ollamaUrl">
+        <f:textbox/>
+    </f:entry>
+
+    <f:entry title="Model Name" field="modelName">
+        <f:textbox/>
+    </f:entry>
+
+</f:section>
+
+</:jelly>

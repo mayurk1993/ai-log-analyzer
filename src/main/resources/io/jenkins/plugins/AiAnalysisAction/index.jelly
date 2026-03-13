@@ -1,0 +1,10 @@
+<?jelly escape-by-default="true"?>
+<j:jelly xmlns:j="jelly:core" xmlns:l="lib/layout">
+  <l:layout>
+    <l:main>
+      <h1>AI Log Analysis</h1>
+      <p>This page shows the AI analysis generated for this build.</p>
+      <pre style="white-space: pre-wrap;">${it.analysis}</pre>
+    </l:main>
+  </l:layout>
+</j:jelly>
