@@ -59,7 +59,23 @@ public class AiService {
 
             scanner.close();
 
-            return response.toString();
+            // Parse JSON response to extract just the text
+            String jsonResponse = response.toString();
+            int responseIndex = jsonResponse.indexOf("\"response\":\"");
+            if(responseIndex != -1) {
+                int startIndex = responseIndex + 12; // length of "response":"
+                int endIndex = jsonResponse.indexOf("\"", startIndex);
+                if(endIndex != -1) {
+                    String textResponse = jsonResponse.substring(startIndex, endIndex);
+                    // Unescape JSON special characters
+                    textResponse = textResponse.replace("\\n", "\n")
+                            .replace("\\\"", "\"")
+                            .replace("\\\\", "\\");
+                    return textResponse;
+                }
+            }
+
+            return jsonResponse;
 
         }catch(Exception e){
             return "AI analysis failed: " + e.getMessage();
